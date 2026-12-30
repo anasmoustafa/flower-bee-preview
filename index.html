@@ -832,27 +832,5 @@
   document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
 })();
 </script>
-<style>
-#preview-watermark{position:fixed;inset:-20%;z-index:9990;pointer-events:none;display:grid;grid-template-columns:repeat(4,1fr);align-content:space-around;transform:rotate(-18deg)}
-#preview-watermark span{text-align:center;font-family:Tajawal,Arial,sans-serif;font-size:34px;font-weight:800;letter-spacing:2px;color:rgba(120,72,20,.10);white-space:nowrap;padding:70px 0}
-#preview-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:9999;background:#3b2412;color:#fff7ea;font-family:Tajawal,Arial,sans-serif;font-size:17px;font-weight:700;padding:14px 26px;border-radius:999px;box-shadow:0 12px 32px rgba(59,36,18,.35);opacity:0;pointer-events:none;transition:.3s}
-#preview-toast.show{opacity:1;transform:translate(-50%,0)}
-</style>
-<div id="preview-watermark" aria-hidden="true"></div>
-<div id="preview-toast" role="status">متاح بعد تفعيل الموقع</div>
-<script>
-(function(){
-var wm=document.getElementById('preview-watermark');
-for(var i=0;i<24;i++){var s=document.createElement('span');s.textContent='معاينة';wm.appendChild(s);}
-var toast=document.getElementById('preview-toast'),timer;
-function showToast(){toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show');},2600);}
-document.addEventListener('click',function(e){
-var a=e.target.closest?e.target.closest('a'):null;
-if(a&&a.href&&a.href.indexOf('wa.me')>-1){e.preventDefault();e.stopPropagation();showToast();}
-},true);
-var realOpen=window.open;
-window.open=function(url){if(url&&String(url).indexOf('wa.me')>-1){showToast();return null;}return realOpen.apply(window,arguments);};
-})();
-</script>
 </body>
 </html>
